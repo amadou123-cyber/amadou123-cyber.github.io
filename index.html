@@ -1,5 +1,370 @@
 <!DOCTYPE html>
-<html>
-  <head><title>My Site</title></head>
-  <body><h1>Hello from GitHub Pages</h1></body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amadou — Portfolio</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --border: #e4e4e7;
+      --radius: 12px;
+      --max-w: 1040px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .layout {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    aside {
+      position: sticky;
+      top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent-soft);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    aside h1 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .socials a {
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .socials a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    main section {
+      margin-bottom: 48px;
+      scroll-margin-top: 24px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    p { margin-bottom: 12px; color: #27272a; }
+
+    /* Updates / News */
+    .timeline {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .date {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Filterable Work / Projects */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card h3 { font-size: 1.05rem; }
+
+    .badge {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .links a:hover { text-decoration: underline; }
+
+    footer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile */
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 20px 16px 60px;
+      }
+      aside { position: static; }
+      nav { flex-direction: row; flex-wrap: wrap; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <!-- Replace with <img class="avatar" src="/assets/photo.jpg" alt="Amadou" /> when ready -->
+      <div class="avatar">A</div>
+      <h1>Amadou</h1>
+      <p class="role">Developer · Builder · Researcher</p>
+
+      <div class="socials">
+        <a href="mailto:you@example.com">Email</a>
+        <a href="https://github.com/amadou123-cyber" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#updates">Updates</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Notes & Writing</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          Welcome! I'm Amadou. This is my corner of the web where I share what I'm
+          building, learning, and exploring.
+        </p>
+        <p>
+          I enjoy working on clean software, practical tools, and interesting technical problems.
+        </p>
+      </section>
+
+      <section id="updates">
+        <h2>Updates</h2>
+        <ul class="timeline">
+          <li><span class="date">Dec 2026</span><span>Launched my new personal site on GitHub Pages.</span></li>
+          <li><span class="date">Nov 2026</span><span>Published a new project write-up on GitHub.</span></li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="app">Apps</button>
+          <button class="filter-btn" data-filter="research">Research</button>
+          <button class="filter-btn" data-filter="open-source">Open Source</button>
+        </div>
+
+        <div class="cards">
+          <article class="card" data-category="app">
+            <div class="card-top">
+              <h3>Project One</h3>
+              <span class="badge">App</span>
+            </div>
+            <p>Short 1–2 sentence description of what this project does and why you built it.</p>
+            <div class="links">
+              <a href="https://github.com/amadou123-cyber" target="_blank" rel="noreferrer">Code</a>
+              <a href="/projects/project-one/">Read more</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="research">
+            <div class="card-top">
+              <h3>Project Two</h3>
+              <span class="badge">Research</span>
+            </div>
+            <p>Summary of an experiment, paper, analysis, or technical deep dive.</p>
+            <div class="links">
+              <a href="https://github.com/amadou123-cyber" target="_blank" rel="noreferrer">Code</a>
+              <a href="#">PDF</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="open-source">
+            <div class="card-top">
+              <h3>Project Three</h3>
+              <span class="badge">Open Source</span>
+            </div>
+            <p>A library, CLI tool, or contribution you want to highlight.</p>
+            <div class="links">
+              <a href="https://github.com/amadou123-cyber" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Notes & Writing</h2>
+        <ul class="timeline">
+          <li><span class="date">2026</span><span><a href="/notes/first-post/">My first note</a> — a short post hosted as its own path.</span></li>
+        </ul>
+      </section>
+
+      <footer>
+        © 2026 Amadou · Built with GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
 </html>
